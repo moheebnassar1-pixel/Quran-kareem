@@ -942,9 +942,12 @@ var TAFSIRS=[
  {id:"alq:ar.miqbas",name:"تنوير المقباس",source:"من تفسير ابن عباس رضي الله عنهما"}];
 function tafsirById(id){return TAFSIRS.filter(function(t){return t.id===id})[0]||TAFSIRS[0];}
 </script>
-<!-- v17: the whole Quran text, bundled offline (assets/quran-pages.js) — the
+<!-- v17: the whole Quran text, bundled offline (assets/quran-pages-*.js) — the
      reader renders every page with zero network; see OFFLINE_PAGES. -->
-<script src="assets/quran-pages.js"></script>
+<script src="assets/quran-pages-1.js"></script>
+<script src="assets/quran-pages-2.js"></script>
+<script src="assets/quran-pages-3.js"></script>
+<script src="assets/quran-pages-4.js"></script>
 <script src="assets/adhkar-data.js"></script>
 <script>
 "use strict";
@@ -1054,7 +1057,7 @@ function mapVerse(v,page){
         translit:(w.transliteration&&w.transliteration.text)||"",
         audio:w.audio_url||""};})};
 }
-/* ---------- v17: offline Quran text (assets/quran-pages.js) ----------
+/* ---------- v17: offline Quran text (assets/quran-pages-*.js) ----------
    OFFLINE_PAGES holds all 604 pages from the same api.quran.com by_page
    data the reader used to fetch: verse = [surah, ayah, text_uthmani,
    text_uthmani_tajweed, juz, words], word = [text_uthmani, code_v2,
@@ -3217,7 +3220,7 @@ function loadPages(page){
   }).catch(function(){
     if(tab!=="mushaf"||!reader||reader.page!==page)return;
     /* v17: the reader NEVER shows the «معرفناش نجيب البيانات» error card.
-       With the Quran text bundled offline (assets/quran-pages.js) getPage
+       With the Quran text bundled offline (assets/quran-pages-*.js) getPage
        cannot fail for lack of network, so this is only a last-resort safety
        net (e.g. a rendering exception): offer retry + the surah list
        instead of a dead end. A missing page FONT never lands here either —

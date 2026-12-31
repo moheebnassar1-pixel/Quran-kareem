@@ -1,9 +1,10 @@
 /* Quran Karim PWA — offline after first load (iPhone free web version) */
-const CACHE = "quran-pwa-v105-1";
+const CACHE = "quran-pwa-v105-2";
 const CORE = [
   "./", "./index.html", "./manifest.webmanifest",
   "./assets/icon.svg",
-  "./assets/quran-pages.js", "./assets/adhkar-data.js", "./assets/muyassar.json",
+  "./assets/quran-pages-1.js", "./assets/quran-pages-2.js",
+  "./assets/quran-pages-3.js", "./assets/quran-pages-4.js", "./assets/adhkar-data.js", "./assets/muyassar.json",
   "./assets/books/qisas.txt", "./assets/books/seerah.txt",
 ];
 self.addEventListener("install", (e) => {
